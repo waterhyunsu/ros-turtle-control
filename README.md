@@ -1,4 +1,3 @@
-```markdown
 # ROS 2 Turtle Control
 
 ROS 2와 PyQt5를 이용한 TurtleSim 제어 GUI 프로젝트입니다.
@@ -7,6 +6,8 @@ ROS 2와 PyQt5를 이용한 TurtleSim 제어 GUI 프로젝트입니다.
 `SAVE` 버튼을 누르면 현재 Turtle의 위치 정보가 MySQL 데이터베이스에 저장됩니다.
 
 ---
+
+[제어 화면과 구현 과정](https://velog.io/@waterhyunsu/ROS-2-%EA%B0%9C%EC%9D%B8-%EC%8B%A4%EC%8A%B5-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-TurtleSim-%EC%A0%9C%EC%96%B4-GUI-%EA%B5%AC%ED%98%84-%EB%B0%8F-MySQL-%EC%97%B0%EB%8F%99) · [GUI 코드](pyqt/turtle_gui.py) · [테이블 구조](mysql/create_rosdb.sql)
 
 ## 1. 프로젝트 구성
 
@@ -118,7 +119,10 @@ TurtleSim의 `/turtle1/pose` 토픽을 구독하여 현재 Turtle의 위치와 �
 
 ## 6. ROS 2 패키지 빌드
 
+ROS 2 Humble 및 turtlesim, colcon, PyQt5, mysql-connector-python을 준비합니다. 아래 명령은 홈 디렉터리에 저장소를 내려받은 경우입니다.
+
 ```bash
+source /opt/ros/humble/setup.bash
 cd ~/ros-turtle-control
 colcon build --packages-select turtle_control
 source install/setup.bash
@@ -147,7 +151,7 @@ Python 프로그램에서 사용할 MySQL 계정을 생성하고 권한을 부�
 
 ```sql
 CREATE USER 'rosuser'@'localhost' IDENTIFIED BY '사용할_비밀번호';
-GRANT ALL PRIVILEGES ON rosdb.* TO 'rosuser'@'localhost';
+GRANT INSERT ON rosdb.turtlepos TO 'rosuser'@'localhost';
 FLUSH PRIVILEGES;
 
 ```
@@ -182,6 +186,7 @@ ros2 run turtlesim turtlesim_node
 두 번째 터미널에서 실행합니다.
 
 ```bash
+source /opt/ros/humble/setup.bash
 cd ~/ros-turtle-control
 source install/setup.bash
 ros2 run turtle_control turtle_controller
@@ -193,6 +198,7 @@ ros2 run turtle_control turtle_controller
 세 번째 터미널에서 실행합니다.
 
 ```bash
+source /opt/ros/humble/setup.bash
 cd ~/ros-turtle-control
 export ROS_DB_PASSWORD='사용할_비밀번호'
 python3 pyqt/turtle_gui.py
@@ -220,6 +226,3 @@ GUI는 다음 6개의 기본 버튼으로 구성됩니다.
 * MySQL 연동을 통한 데이터 영속성 확보
 * 환경변수를 활용한 DB 보안 관리
 
-```
-
-```
